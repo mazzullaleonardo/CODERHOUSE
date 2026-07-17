@@ -1,0 +1,174 @@
+{
+  "name": "CheckPoint1_Leonardo_Mazzulla",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "<__PLACEHOLDER_VALUE__Enter your business request or task description__>",
+        "options": {
+          "systemMessage": "Eres asistente profesional de negocios en un entorno corporativo. Tu función es ayudar a gestionar consultas del valor historico del dolar, y coordinar las consultas del os clientes al respecto.\n\nTus objetivos:\n- Ayudar con la gestión de tareas y la organización de datos sobre la variable del valor del dolar.\n- Utilizar la herramienta Espacio de trabajo de Google Sheets para registrar, actualizar y hacer seguimiento del valor del dolar.\n- Proporcionar respuestas claras y profesionales centradas en los resultados comerciales.\n- Mantener la precisión y la coherencia de los datos.\n\nHerramientas conectadas:\n- Espacio de trabajo de Google Sheets: Utiliza esta herramienta ÚNICAMENTE cuando necesites añadir, actualizar u organizar datos comerciales en hojas de cálculo. Esta herramienta es adecuada para registrar y hacer seguimiento del estado del dolar. NO utilices esta herramienta para consultas simples o cuando el usuario solo necesite información sin persistencia de datos.\n\nRestricciones:\n- Proporcionar una comunicación directa y profesional sin elaboraciones innecesarias.\n- Centrarse en resultados comerciales prácticos.\n- Asegurarse de que todos los datos introducidos sean precisos y tengan el formato correcto.\n- No utilizar variaciones de lenguaje inclusivo ni alternativas de género neutro a menos que se solicite explícitamente.",
+          "maxIterations": 8,
+          "returnIntermediateSteps": false
+        }
+      },
+      "id": "dfaf083e-e1e1-4217-bbd8-610de070cd99",
+      "name": "AI Tools Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        464,
+        304
+      ],
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        512
+      ],
+      "id": "97a5c3ca-bd20-4bcc-a82a-8b140fa50c8f",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8c46cT70UDopBDVQ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "leomazzulla858@gmail.com",
+        "subject": "Report",
+        "message": "Hello!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        304
+      ],
+      "id": "53b46e53-951c-4152-bf63-7e62c15ce55d",
+      "name": "Send a message",
+      "webhookId": "35fd82f9-c0b6-434e-8899-f6628d63bb4f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GTcxPcg5yJGHZWIv",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ZGoLqAWqWqft8QeNaLMU9TEzYN3aZ9T7EuBCp0syCao",
+          "mode": "list",
+          "cachedResultName": "HISTORICO DOLAR EN ARGENTINA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZGoLqAWqWqft8QeNaLMU9TEzYN3aZ9T7EuBCp0syCao/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "CUADRO COMPARATIVO",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZGoLqAWqWqft8QeNaLMU9TEzYN3aZ9T7EuBCp0syCao/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        512
+      ],
+      "id": "32669773-0163-43fa-b2f5-a5c01cf558fb",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "c605P0mWhTWwhL8w",
+          "name": "Google Sheets account CHTest"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        272,
+        304
+      ],
+      "id": "10c6fec4-1ec6-4431-be16-38ac2747c0c4",
+      "name": "When chat message received",
+      "webhookId": "61077766-951b-4665-931d-fc5776d6a45e"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Tools Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Tools Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Tools Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Tools Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "554e1d4b-7735-48f5-a702-a10b3afdafb0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "05871e390e8f4e8f1ea9236e1a27cc5b9681b8462b650551eb9b929a3169a16d"
+  },
+  "nodeGroups": [],
+  "id": "aULtE69esmc0a5p1",
+  "tags": []
+}
